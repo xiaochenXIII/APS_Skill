@@ -1,0 +1,4 @@
+interface:
+  display_name: "APS 柔性车间排程"
+  short_description: "运行柔性作业车间排程，验证准备时间和缓冲区约束，对比两种求解算法"
+  default_prompt: "使用 $aps-scheduling 对我的生产数据排程，报告模型修正和求解结果。"

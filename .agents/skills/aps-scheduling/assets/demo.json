@@ -1,0 +1,102 @@
+{
+  "model": {
+    "instance_id": "workshop",
+    "machines": [
+      "M1",
+      "M2"
+    ],
+    "jobs": [
+      {
+        "id": "J1",
+        "family": "A",
+        "operations": [
+          {
+            "id": "O11",
+            "alternatives": [
+              {
+                "machine": "M1",
+                "duration": 3
+              }
+            ]
+          },
+          {
+            "id": "O12",
+            "alternatives": [
+              {
+                "machine": "M2",
+                "duration": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "J2",
+        "family": "B",
+        "operations": [
+          {
+            "id": "O21",
+            "alternatives": [
+              {
+                "machine": "M2",
+                "duration": 5
+              }
+            ]
+          },
+          {
+            "id": "O22",
+            "alternatives": [
+              {
+                "machine": "M1",
+                "duration": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "J3",
+        "family": "A",
+        "operations": [
+          {
+            "id": "O31",
+            "alternatives": [
+              {
+                "machine": "M1",
+                "duration": 4
+              },
+              {
+                "machine": "M2",
+                "duration": 6
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "constraints": {
+      "setup_time": {
+        "enabled": true,
+        "matrix": {
+          "A": {
+            "B": 2
+          },
+          "B": {
+            "A": 1
+          }
+        },
+        "default": 0
+      },
+      "blocking": {
+        "enabled": true,
+        "buffer_capacity": 0
+      }
+    },
+    "model_parameters": {
+      "horizon": 6
+    }
+  },
+  "settings": {
+    "seed": 42
+  }
+}
